@@ -329,4 +329,116 @@ export const exercises = [
     kind: 'ad',
     data: { scenario: 'leaver' },
   },
+  {
+    id: "sw-vlan",
+    category: 'Switches',
+    difficulty: 1,
+    title: "PC in the wrong VLAN",
+    summary: "The cable is fine but the switch port belongs to another VLAN.",
+    ticket:
+      "Ticket #1301 \u2014 Anna's PC (port 1) has a link light but no IP address and no network. Office devices use VLAN 10. Inspect the port on the switch and fix its VLAN.",
+    hints: [
+      "Click port 1 and compare its VLAN with the office VLAN (10).",
+      "Test the connection to see where the packet dies.",
+      "Set the access VLAN to 10 and Apply."
+    ],
+    kind: 'switch',
+    data: { scenario: "vlan" },
+  },
+  {
+    id: "sw-shutdown",
+    category: 'Switches',
+    difficulty: 1,
+    title: "Printer port is shut down",
+    summary: "An administratively disabled port: no link, no light.",
+    ticket:
+      "Ticket #1308 \u2014 The office printer (port 2) is unreachable and its switch light is off. The printer itself is fine. Check the port and bring it up \u2014 do not touch other ports.",
+    hints: [
+      "Run \"show interfaces status\" and look at port 2.",
+      "\"disabled\" / admin down means someone ran \"shutdown\".",
+      "Set Admin status to up and Apply."
+    ],
+    kind: 'switch',
+    data: { scenario: "shutdown" },
+  },
+  {
+    id: "sw-duplex",
+    category: 'Switches',
+    difficulty: 2,
+    title: "Speed and duplex mismatch",
+    summary: "Link is up but the PC crawls: one side is hard-coded.",
+    ticket:
+      "Ticket #1315 \u2014 Anna's PC (port 1) works but file copies crawl and the switch shows many late collisions. The PC network card is set to auto-negotiate. Fix the switch port.",
+    hints: [
+      "Look at port 1: speed 10 / half duplex is hard-coded.",
+      "A fixed setting on one side and auto on the other causes a duplex mismatch.",
+      "Set speed and duplex to auto (or 1000/full) and Apply."
+    ],
+    kind: 'switch',
+    data: { scenario: "duplex" },
+  },
+  {
+    id: "sw-trunk",
+    category: 'Switches',
+    difficulty: 3,
+    title: "IP phone dead: trunk missing a VLAN",
+    summary: "The uplink must carry VLAN 20 (voice) as well as VLAN 10.",
+    ticket:
+      "Ticket #1322 \u2014 IP phones (VLAN 20, port 3) show \"No network\", but PCs in VLAN 10 work. Phones must reach the router through the uplink on port 8. Find what the trunk does not allow.",
+    hints: [
+      "Test the phone: the packet dies at the uplink, not at the phone port.",
+      "Open port 8: which VLANs does the trunk allow?",
+      "Add VLAN 20 to the allowed list (10,20) and Apply."
+    ],
+    kind: 'switch',
+    data: { scenario: "trunk" },
+  },
+  {
+    id: "sw-errdisable",
+    category: 'Switches',
+    difficulty: 3,
+    title: "Port err-disabled by port security",
+    summary: "Someone plugged in a mini switch and port security shut the port.",
+    ticket:
+      "Ticket #1330 \u2014 A colleague's PC on port 4 died overnight. \"show interfaces status\" says err-disabled: port security saw a second MAC address. Remove the cause first, then recover the port (shutdown, then no shutdown).",
+    hints: [
+      "Open port 4: a rogue mini switch is plugged in under the desk.",
+      "Remove the rogue device. If you recover the port first, it just shuts down again.",
+      "Set admin to down, Apply, then up, Apply \u2014 and test."
+    ],
+    kind: 'switch',
+    data: { scenario: "errdisable" },
+  },
+  {
+    id: "sw-loop",
+    category: 'Switches',
+    difficulty: 3,
+    title: "Network crawling: broadcast storm",
+    summary: "A patch cable joins two wall sockets and creates a switching loop.",
+    ticket:
+      "Ticket #1337 \u2014 The whole office is crawling, every switch light blinks wildly. Yesterday someone tidied the patch panel. Find the two ports that are connected to each other and break the loop.",
+    hints: [
+      "Run \"show interfaces status\": which two ports show the same \"loop\" note?",
+      "Ports 5 and 6 are wall sockets \u2014 their cable goes back to the same switch.",
+      "Unplug the cable on one of them (or shut one port) and test."
+    ],
+    kind: 'switch',
+    data: { scenario: "loop" },
+  },
+  {
+    id: "sw-mac",
+    category: 'Switches',
+    difficulty: 2,
+    title: "Find a device by MAC address",
+    summary: "Use the MAC address table to locate and isolate a rogue laptop.",
+    ticket:
+      "Ticket #1344 \u2014 Security: \"A device with MAC address aa:bb:cc:00:99:07 is scanning the network.\" Find its port with \"show mac address-table\" and shut that port down. Do not disturb other ports.",
+    hints: [
+      "Run show mac address-table and look for the MAC from the ticket.",
+      "The port name hides the device; the MAC table shows which port learned it.",
+      "Open that port, set Admin status to down, Apply, then run the check."
+    ],
+    kind: 'switch',
+    data: { scenario: "mac" },
+  },
 ];

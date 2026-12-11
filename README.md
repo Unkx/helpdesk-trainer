@@ -11,6 +11,7 @@ Hands-on, animated exercises for learning first-line IT support.
 | Wrong gateway / DNS / mask, typo, broadcast address, missing DNS, 3 faults at once | Isolating the broken hop with `ping` (packet animation shows where it dies) |
 | Laptop will not use Wi-Fi (random: airplane, adapter off, stale password, guest network, weak signal) | Wi-Fi troubleshooting |
 | User cannot log in (random: locked, disabled, forgotten password, missing group) | Accounts, identity verification, least privilege |
+| Switches: wrong VLAN, shut-down port, duplex mismatch, trunk missing a VLAN, err-disabled port, broadcast-storm loop, find a rogue device by MAC | Layer-2 troubleshooting (VLANs, trunks, port security, STP-less loops, CLI `show` commands) |
 | Active Directory: wrong OU / GPO, trust relationship failed, Kerberos clock skew, onboard a new hire, offboard a leaver | AD administration and policy |
 
 ## Databases
