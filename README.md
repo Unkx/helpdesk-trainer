@@ -5,6 +5,7 @@ Hands-on, animated exercises for learning first-line IT support.
 | Ticket | Skill |
 |---|---|
 | Printer does not print (random fault each run: power, paper, cable, toner, stuck job, offline) | Systematic troubleshooting |
+| Network printer: printer changed IP, stale DNS record, wrong subnet, duplicate IP, hostname typo | Printers + `ping` / `nslookup`, DHCP vs static, DNS A records |
 | Set a static IP | IP / mask / gateway / DNS |
 | Stuck on 169.254.x.x | DHCP (animated Discover/Offer/Request/Ack) |
 | Duplicate IP | Static ranges, conflicts |

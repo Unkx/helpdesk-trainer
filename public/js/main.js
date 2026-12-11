@@ -7,8 +7,9 @@ import { mountWifi } from './wifi.js';
 import { mountAccounts } from './accounts.js';
 import { mountAd } from './ad.js';
 import { mountSwitch } from './switch.js';
+import { mountNetPrinter } from './netprinter.js';
 
-const ENGINES = { printer: mountPrinter, ip: mountIp, wifi: mountWifi, accounts: mountAccounts, ad: mountAd, switch: mountSwitch };
+const ENGINES = { printer: mountPrinter, ip: mountIp, wifi: mountWifi, accounts: mountAccounts, ad: mountAd, switch: mountSwitch, netprinter: mountNetPrinter };
 const app = document.getElementById('app');
 let exercises = [], globalStats = {}, cleanup = null, storeInfo = { persistent: true };
 
