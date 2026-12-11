@@ -8,6 +8,7 @@
   --bg: #121317; --panel: #1a1c22; --panel2: #23262e; --line: #3b3f4a; --edge: #f2f3f5; --edge2: #ffffff80;
   --ink: #f4f5f7; --ink2: #c9ccd4; --mute: #a0a5b2; --deep: #0c0d10; --hover: #ffffff1f; --note: #2b2410;
   --red: #ff4a55; --green: #3fcb6b; --teal: #22b14c; --blue: #6f9bff;
+  --meter-fill: linear-gradient(90deg, #1c8f3d, var(--teal)); --text-shadow: 0 1px 2px #000a; --shadow: #0008;
   --scene: #14161b; --dev: #23262e; --dev2: #1c1f26; --dev3: #2d313b; --devline: #8b92a3; --idle: #3a3f4c; --link: #5b6579; --txt: #e6e8ee; --txt2: #a0a5b2;
 }
 :root[data-theme="light"] {
@@ -15,6 +16,7 @@
   --bg: #f2f0eb; --panel: #ffffff; --panel2: #ebe8e1; --line: #cfcac0; --edge: #1a1c22; --edge2: #1a1c2299;
   --ink: #15171c; --ink2: #3b3f4a; --mute: #5d6270; --deep: #fbfaf7; --hover: #00000012; --note: #fff3d6;
   --red: #c4141f; --green: #17803a; --teal: #17803a; --blue: #1e4fd6; --amber: #b36b00;
+  --meter-fill: linear-gradient(90deg, #7fd99a, #9be6b2); --text-shadow: none; --shadow: #1a1c2222;
   --scene: #e9e6df; --dev: #ffffff; --dev2: #f4f2ed; --dev3: #e2dfd7; --devline: #5d6270; --idle: #bdb8ac; --link: #8a93a6; --txt: #15171c; --txt2: #5d6270;
 }
 /* scene SVGs carry literal colours; map them onto theme tokens */
@@ -47,12 +49,12 @@ footer { color: var(--mute); font-size: 13px; text-align: center; padding: 18px;
 .hero h1 { font: 700 clamp(38px, 6vw, 68px)/1 var(--display); text-transform: uppercase; margin: 8px 0 12px; letter-spacing: .01em; }
 .hero p { color: var(--mute); max-width: 60ch; font-size: 18px; margin: 0 0 22px; }
 .meter { position: relative; height: 34px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 460px; }
-.meter div { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #1c8f3d, var(--teal)); transition: width .6s; }
-.meter span { position: relative; display: block; padding: 5px 14px; font-size: 14px; font-weight: 600; text-shadow: 0 1px 2px #000a; }
+.meter div { position: absolute; inset: 0 auto 0 0; background: var(--meter-fill); transition: width .6s; }
+.meter span { position: relative; display: block; padding: 5px 14px; font-size: 14px; font-weight: 600; text-shadow: var(--text-shadow); }
 .cat { margin: 38px 0 14px; font: 600 14px var(--display); text-transform: uppercase; letter-spacing: .2em; color: var(--mute); display: flex; align-items: center; gap: 12px; } .cat::after { content: ""; flex: 1; height: 4px; border-radius: 2px; background: var(--blue); opacity: .55; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 .card { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ink); transition: border-color .15s, background .15s, box-shadow .2s; }
-.card:hover { border-color: var(--edge); background: var(--panel2); box-shadow: 0 6px 18px #0008; }
+.card:hover { border-color: var(--edge); background: var(--panel2); box-shadow: 0 6px 18px var(--shadow); }
 .card h3 { margin: 6px 0 0; font: 700 22px/1.1 var(--display); letter-spacing: .02em; } .card p { margin: 0; color: var(--mute); font-size: 15px; flex: 1; }
 .card.solved { border-color: var(--teal); }
 .card-top { display: flex; justify-content: space-between; align-items: center; }
