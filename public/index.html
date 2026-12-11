@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Helpdesk Trainer — learn to fix real IT tickets</title>
   <meta name="description" content="Interactive helpdesk exercises: broken printers, IP addressing, DHCP, DNS. Animated, hands-on, free.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121821'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%233dd6c6' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121317'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%2322b14c' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
+  <script src="/js/theme.js"></script>
   <script src="/vendor/sql-wasm.js"></script>
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
   <header class="top">
     <a class="brand" href="#/"><span class="logo">✓</span> Helpdesk Trainer</a>
-    <nav><a href="#/">Tickets</a><a href="#/data">My data</a></nav>
+    <div class="right"><nav><a href="#/">Tickets</a><a href="#/data">My data</a></nav><button class="themebtn" id="themebtn" type="button" aria-label="Switch between dark and light theme"></button></div>
   </header>
   <main id="app"><p class="muted">Loading…</p></main>
   <footer>Progress is stored in a SQLite database in your browser. Only anonymous scores are sent to the server's SQLite database.</footer>
