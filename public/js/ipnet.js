@@ -8,12 +8,12 @@ const POS = {
 };
 const LINKS = [['pc', 'switch'], ['switch', 'router'], ['router', 'internet'], ['switch', 'printer'], ['switch', 'pc2']];
 const ICON = {
-  pc: '<rect x="-34" y="-30" width="68" height="46" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-28" y="-24" width="56" height="34" rx="2" fill="#0b1220"/><rect x="-8" y="16" width="16" height="9" fill="#5b6b82"/><rect x="-24" y="25" width="48" height="6" rx="3" fill="#5b6b82"/>',
-  switch: '<rect x="-48" y="-16" width="96" height="32" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><g fill="#3dd6c6"><rect x="-38" y="-6" width="9" height="12"/><rect x="-24" y="-6" width="9" height="12"/><rect x="-10" y="-6" width="9" height="12"/><rect x="4" y="-6" width="9" height="12"/><rect x="18" y="-6" width="9" height="12"/><rect x="32" y="-6" width="9" height="12"/></g>',
-  router: '<path d="M-26 -34 L-18 -12 M26 -34 L18 -12" stroke="#5b6b82" stroke-width="4" stroke-linecap="round"/><rect x="-44" y="-14" width="88" height="30" rx="6" fill="#26303f" stroke="#ffb547" stroke-width="3"/><circle cx="-26" cy="1" r="4" fill="#3dd6c6"/><circle cx="-12" cy="1" r="4" fill="#3dd6c6"/><rect x="6" y="-3" width="28" height="8" rx="3" fill="#0b1220"/>',
-  internet: '<path d="M-38 14 a18 18 0 0 1 6 -34 a26 26 0 0 1 50 -6 a20 20 0 0 1 22 40 z" fill="#1d2a40" stroke="#7aa2ff" stroke-width="3"/>',
-  printer: '<rect x="-30" y="-6" width="60" height="30" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-18" y="-24" width="36" height="18" rx="2" fill="#f4f6fa" opacity=".85"/><rect x="-20" y="12" width="40" height="6" fill="#0b1220"/>',
-  pc2: '<rect x="-26" y="-22" width="52" height="36" rx="5" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-21" y="-17" width="42" height="26" rx="2" fill="#0b1220"/><rect x="-18" y="18" width="36" height="5" rx="2" fill="#5b6b82"/>',
+  pc: '<rect x="-34" y="-30" width="68" height="46" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-28" y="-24" width="56" height="34" rx="2" fill="#070d24"/><rect x="-8" y="16" width="16" height="9" fill="#6d7fb5"/><rect x="-24" y="25" width="48" height="6" rx="3" fill="#6d7fb5"/>',
+  switch: '<rect x="-48" y="-16" width="96" height="32" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><g fill="#22b14c"><rect x="-38" y="-6" width="9" height="12"/><rect x="-24" y="-6" width="9" height="12"/><rect x="-10" y="-6" width="9" height="12"/><rect x="4" y="-6" width="9" height="12"/><rect x="18" y="-6" width="9" height="12"/><rect x="32" y="-6" width="9" height="12"/></g>',
+  router: '<path d="M-26 -34 L-18 -12 M26 -34 L18 -12" stroke="#6d7fb5" stroke-width="4" stroke-linecap="round"/><rect x="-44" y="-14" width="88" height="30" rx="6" fill="#16224f" stroke="#ffc20e" stroke-width="3"/><circle cx="-26" cy="1" r="4" fill="#22b14c"/><circle cx="-12" cy="1" r="4" fill="#22b14c"/><rect x="6" y="-3" width="28" height="8" rx="3" fill="#070d24"/>',
+  internet: '<path d="M-38 14 a18 18 0 0 1 6 -34 a26 26 0 0 1 50 -6 a20 20 0 0 1 22 40 z" fill="#1a2a63" stroke="#4f86ff" stroke-width="3"/>',
+  printer: '<rect x="-30" y="-6" width="60" height="30" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-18" y="-24" width="36" height="18" rx="2" fill="#ffffff" opacity=".85"/><rect x="-20" y="12" width="40" height="6" fill="#070d24"/>',
+  pc2: '<rect x="-26" y="-22" width="52" height="36" rx="5" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-21" y="-17" width="42" height="26" rx="2" fill="#070d24"/><rect x="-18" y="18" width="36" height="5" rx="2" fill="#6d7fb5"/>',
 };
 const NAME = { pc: 'Your PC', switch: 'Switch', router: 'Router', internet: 'Internet', printer: 'Printer', pc2: 'PC2' };
 const TARGETS = [
@@ -23,15 +23,15 @@ const TARGETS = [
 const TARGET_CMD = { gateway: NET.gateway, printer: NET.printer, pc2: NET.pc2, internet: NET.internetIp, domain: NET.domain };
 
 function buildScene() {
-  let m = '<rect width="780" height="380" fill="#121821" rx="14"/>';
-  for (const [a, b] of LINKS) m += `<line x1="${POS[a].x}" y1="${POS[a].y}" x2="${POS[b].x}" y2="${POS[b].y}" stroke="#334155" stroke-width="4" stroke-dasharray="${b === 'internet' ? '2 8' : '0'}" stroke-linecap="round"/>`;
+  let m = '<rect width="780" height="380" fill="#0f1a40" rx="14"/>';
+  for (const [a, b] of LINKS) m += `<line x1="${POS[a].x}" y1="${POS[a].y}" x2="${POS[b].x}" y2="${POS[b].y}" stroke="#2a4aa8" stroke-width="7" stroke-dasharray="${b === 'internet' ? '2 8' : '0'}" stroke-linecap="round"/>`;
   m += '<g id="fx"></g>';
   for (const id of Object.keys(POS)) {
     const p = POS[id];
-    m += `<g class="node" id="n-${id}" transform="translate(${p.x} ${p.y})">${ICON[id]}<text y="${id === 'internet' ? 52 : 54}" text-anchor="middle" fill="#c8d2e0" font-size="13">${NAME[id]}</text><text class="sub" id="s-${id}" y="70" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace"></text></g>`;
+    m += `<g class="node" id="n-${id}" transform="translate(${p.x} ${p.y})">${ICON[id]}<text y="${id === 'internet' ? 52 : 54}" text-anchor="middle" fill="#dfe6f7" font-size="15">${NAME[id]}</text><text class="sub" id="s-${id}" y="70" text-anchor="middle" fill="#9fb0dc" font-size="13" font-family="Consolas,monospace"></text></g>`;
   }
-  m += '<g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/><circle r="14" fill="none" stroke="#ffb547" stroke-width="2" opacity=".5"/></g>';
-  m += '<text id="caption" x="390" y="360" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>';
+  m += '<g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffc20e"/><circle r="14" fill="none" stroke="#ffc20e" stroke-width="2" opacity=".5"/></g>';
+  m += '<text id="caption" x="390" y="360" text-anchor="middle" fill="#22b14c" font-size="14"></text>';
   return svg(m, { viewBox: '0 0 780 380', class: 'scene', role: 'img', 'aria-label': 'Office network: PC, switch, router, internet, printer and a second PC' });
 }
 
@@ -96,7 +96,7 @@ export function mountIp(stage, session) {
     else fill({ dhcp: false, ip: applied.ip || '', mask: applied.mask || '', gateway: applied.gateway || '', dns: applied.dns || '' }, false);
   });
 
-  async function packet(path, color = '#ffb547', ms = 450) {
+  async function packet(path, color = '#ffc20e', ms = 450) {
     const pk = $('packet');
     const [core, ring] = pk.querySelectorAll('circle');
     core.setAttribute('fill', color); ring.setAttribute('stroke', color);
@@ -113,10 +113,10 @@ export function mountIp(stage, session) {
       busy = true; clearBadges();
       out('C:\\> ipconfig /renew');
       const steps = [
-        ['pc', 'router', 'DHCP Discover — "Is there a DHCP server out there?" (broadcast)', '#3dd6c6'],
-        ['router', 'pc', `DHCP Offer — "You can have ${NET.dhcpLease.ip}"`, '#ffb547'],
-        ['pc', 'router', `DHCP Request — "I'll take ${NET.dhcpLease.ip}, please"`, '#3dd6c6'],
-        ['router', 'pc', 'DHCP Acknowledge — lease granted for 8 hours', '#ffb547'],
+        ['pc', 'router', 'DHCP Discover — "Is there a DHCP server out there?" (broadcast)', '#22b14c'],
+        ['router', 'pc', `DHCP Offer — "You can have ${NET.dhcpLease.ip}"`, '#ffc20e'],
+        ['pc', 'router', `DHCP Request — "I'll take ${NET.dhcpLease.ip}, please"`, '#22b14c'],
+        ['router', 'pc', 'DHCP Acknowledge — lease granted for 8 hours', '#ffc20e'],
       ];
       for (const [a, b, text, col] of steps) {
         caption(text);
@@ -158,9 +158,9 @@ export function mountIp(stage, session) {
     caption('');
     const route = r.hops;
     if (route.length > 1) trail($('fx'), route.map((n) => POS[n]), r.ok, (route.length - 1) * 420);
-    if (route.length > 1) await packet(route, '#ffb547', 420);
+    if (route.length > 1) await packet(route, '#ffc20e', 420);
     if (r.ok) {
-      await packet([...route].reverse(), '#3dd6c6', 300);
+      await packet([...route].reverse(), '#22b14c', 300);
       badge(route[route.length - 1], true);
       out(r.reason, 'ok');
       if (target === 'domain') await checkSolved(e);

@@ -12,7 +12,15 @@ const DEVICES = [
 const WORK = { vlan: [1], shutdown: [2], duplex: [1], trunk: [3, 8], errdisable: [4], loop: [5, 6], mac: [7] };
 const TARGET = { vlan: 1, shutdown: 2, duplex: 1, trunk: 3, errdisable: 4, loop: 1, mac: 7 };
 const TEST = { vlan: 'Test: Anna PC → router', shutdown: 'Test: Printer → router', duplex: 'Test: Anna PC → router', trunk: 'Test: IP phone → router', errdisable: 'Test: Colleague PC → router', loop: 'Test: Anna PC → router', mac: 'Check rogue is isolated' };
-const ICON = { 1: '🖥', 2: '🖨', 3: '☎', 4: '🖥', 5: '▭', 6: '▭', 7: '💻', 8: '📡' };
+const G = {
+  pc: '<rect x="-14" y="-12" width="28" height="18" rx="2" fill="#16224f" stroke="#dfe6f7" stroke-width="2"/><rect x="-8" y="9" width="16" height="3" fill="#dfe6f7"/>',
+  printer: '<rect x="-15" y="-4" width="30" height="14" rx="3" fill="#16224f" stroke="#dfe6f7" stroke-width="2"/><rect x="-9" y="-13" width="18" height="9" fill="#dfe6f7"/>',
+  phone: '<rect x="-13" y="-8" width="26" height="16" rx="3" fill="#16224f" stroke="#dfe6f7" stroke-width="2"/><path d="M-9 -8 q9 -9 18 0" fill="none" stroke="#dfe6f7" stroke-width="3" stroke-linecap="round"/>',
+  socket: '<rect x="-11" y="-11" width="22" height="22" rx="4" fill="none" stroke="#9fb0dc" stroke-width="2" stroke-dasharray="3 3"/>',
+  laptop: '<rect x="-13" y="-11" width="26" height="16" rx="2" fill="#16224f" stroke="#dfe6f7" stroke-width="2"/><rect x="-18" y="7" width="36" height="4" rx="2" fill="#dfe6f7"/>',
+  uplink: '<rect x="-14" y="-4" width="28" height="12" rx="3" fill="#16224f" stroke="#ffc20e" stroke-width="2"/><path d="M-8 -4 L-10 -13 M8 -4 L10 -13" stroke="#ffc20e" stroke-width="2" stroke-linecap="round"/>',
+};
+const ICON = { 1: G.pc, 2: G.printer, 3: G.phone, 4: G.pc, 5: G.socket, 6: G.socket, 7: G.laptop, 8: G.uplink };
 
 function freshPorts(sc) {
   const ports = DEVICES.map((d, i) => ({ n: i + 1, ...d, admin: 'up', mode: i === 7 ? 'trunk' : 'access', vlan_cfg: d.vlan || 10, allowed: '10,20', speed: 'auto', duplex: 'auto', err: false, rogue: false, unplugged: false, loop: false }));
@@ -33,8 +41,8 @@ export function mountSwitch(stage, session) {
   const P = (n) => ports[n - 1];
   const hide = sc === 'mac';
 
-  const portSvg = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<g class="port" data-port="${n}" tabindex="0" role="button" aria-label="Port ${n}"><rect x="${PX(n) - 28}" y="96" width="56" height="60" rx="6" fill="#0b1220" stroke="#5b6b82" stroke-width="2" class="pbox"/><circle id="l${n}" cx="${PX(n) + 18}" cy="106" r="5" class="led off"/><text x="${PX(n)}" y="140" text-anchor="middle" fill="#c8d2e0" font-size="14" font-weight="700">${n}</text><line x1="${PX(n)}" y1="156" x2="${PX(n)}" y2="244" stroke="#334155" stroke-width="3" id="c${n}"/><text x="${PX(n)}" y="272" text-anchor="middle" font-size="26">${ICON[n]}</text><text id="d${n}" x="${PX(n)}" y="296" text-anchor="middle" fill="#8a97aa" font-size="11"></text></g>`).join('');
-  const scene = svg(`<rect width="760" height="380" fill="#121821" rx="14"/><rect x="50" y="80" width="660" height="90" rx="10" fill="#26303f" stroke="#ffb547" stroke-width="3"/><text x="62" y="70" fill="#8a97aa" font-size="12">Access switch SW-1</text><g id="fx"></g>${portSvg}<g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/></g><text id="cap" x="380" y="350" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': '8-port switch with connected devices' });
+  const portSvg = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<g class="port" data-port="${n}" tabindex="0" role="button" aria-label="Port ${n}"><rect x="${PX(n) - 28}" y="96" width="56" height="60" rx="6" fill="#070d24" stroke="#6d7fb5" stroke-width="2" class="pbox"/><circle id="l${n}" cx="${PX(n) + 18}" cy="106" r="5" class="led off"/><text x="${PX(n)}" y="140" text-anchor="middle" fill="#dfe6f7" font-size="14" font-weight="700">${n}</text><line x1="${PX(n)}" y1="156" x2="${PX(n)}" y2="244" stroke="#2c3b78" stroke-width="3" id="c${n}"/><g transform="translate(${PX(n)} 268)">${ICON[n]}</g><text id="d${n}" x="${PX(n)}" y="296" text-anchor="middle" fill="#9fb0dc" font-size="13"></text></g>`).join('');
+  const scene = svg(`<rect width="760" height="380" fill="#0f1a40" rx="14"/><rect x="50" y="80" width="660" height="90" rx="10" fill="#16224f" stroke="#ffc20e" stroke-width="3"/><text x="62" y="70" fill="#9fb0dc" font-size="14">Access switch SW-1</text><g id="fx"></g>${portSvg}<g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffc20e"/></g><text id="cap" x="380" y="350" text-anchor="middle" fill="#22b14c" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': '8-port switch with connected devices' });
   const $ = (id) => scene.querySelector('#' + id);
 
   const log = h('ol', { class: 'log', 'aria-live': 'polite' });
@@ -85,9 +93,10 @@ export function mountSwitch(stage, session) {
       const bad = p.err || ((p.speed !== 'auto' || p.duplex !== 'auto') && !(p.speed === '1000' && p.duplex === 'full'));
       const led = $('l' + p.n);
       led.setAttribute('class', 'led ' + (p.unplugged || p.admin === 'down' ? 'off' : p.err ? 'amber' : (loopOn() && p.loop) ? 'green blink' : bad ? 'amber blink' : 'green'));
-      $('c' + p.n).setAttribute('stroke', p.unplugged ? '#1b2433' : '#334155');
-      $('d' + p.n).textContent = hide && p.n === 7 ? 'device' : p.name.length > 14 ? p.name.slice(0, 13) + '…' : p.name;
-      scene.querySelector(`[data-port="${p.n}"] .pbox`).setAttribute('stroke', p.n === sel ? '#3dd6c6' : '#5b6b82');
+      $('c' + p.n).setAttribute('stroke', p.unplugged ? '#16224f' : '#2c3b78');
+      { const el = $('d' + p.n), name = hide && p.n === 7 ? 'device' : p.name.replace('Router (uplink)', 'Router uplink'); const [a, ...rest] = name.split(' ');
+        el.replaceChildren(); for (const [i, t] of [a, rest.join(' ')].entries()) { if (!t) continue; const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); ts.setAttribute('x', el.getAttribute('x')); ts.setAttribute('dy', i ? '15' : '0'); ts.textContent = t; el.append(ts); } }
+      scene.querySelector(`[data-port="${p.n}"] .pbox`).setAttribute('stroke', p.n === sel ? '#22b14c' : '#6d7fb5');
       scene.querySelector(`[data-port="${p.n}"] .pbox`).setAttribute('stroke-width', p.n === sel ? 4 : 2);
     }
   }

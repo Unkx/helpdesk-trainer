@@ -23,14 +23,14 @@ export function mountAccounts(stage, session) {
   reset();
 
   const scene = svg(`
-<rect width="760" height="380" fill="#121821" rx="14"/>
-<g transform="translate(110 200)"><circle cy="-52" r="26" fill="#5b6b82"/><path d="M-44 20 a44 44 0 0 1 88 0z" fill="#5b6b82"/><text y="52" text-anchor="middle" fill="#c8d2e0" font-size="13">Jana Novak</text></g>
-<g transform="translate(380 170)"><rect x="-44" y="-34" width="88" height="56" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-38" y="-28" width="76" height="44" rx="2" fill="#0b1220"/><text id="scr" y="-4" text-anchor="middle" fill="#3dd6c6" font-size="11" font-family="Consolas,monospace">login</text><path d="M-54 22 h108 l-8 10 h-92z" fill="#5b6b82"/></g>
-<g transform="translate(650 170)"><rect x="-40" y="-52" width="80" height="104" rx="8" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><g fill="#3dd6c6"><rect x="-28" y="-38" width="56" height="9" rx="2"/><rect x="-28" y="-20" width="56" height="9" rx="2"/><rect x="-28" y="-2" width="56" height="9" rx="2"/></g><text y="72" text-anchor="middle" fill="#c8d2e0" font-size="13">Active Directory</text></g>
-<line x1="440" y1="170" x2="610" y2="170" stroke="#334155" stroke-width="4"/>
+<rect width="760" height="380" fill="#0f1a40" rx="14"/>
+<g transform="translate(110 200)"><circle cy="-52" r="26" fill="#6d7fb5"/><path d="M-44 20 a44 44 0 0 1 88 0z" fill="#6d7fb5"/><text y="52" text-anchor="middle" fill="#dfe6f7" font-size="15">Jana Novak</text></g>
+<g transform="translate(380 170)"><rect x="-44" y="-34" width="88" height="56" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-38" y="-28" width="76" height="44" rx="2" fill="#070d24"/><text id="scr" y="-4" text-anchor="middle" fill="#22b14c" font-size="13" font-family="Consolas,monospace">login</text><path d="M-54 22 h108 l-8 10 h-92z" fill="#6d7fb5"/></g>
+<g transform="translate(650 170)"><rect x="-40" y="-52" width="80" height="104" rx="8" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><g fill="#22b14c"><rect x="-28" y="-38" width="56" height="9" rx="2"/><rect x="-28" y="-20" width="56" height="9" rx="2"/><rect x="-28" y="-2" width="56" height="9" rx="2"/></g><text y="72" text-anchor="middle" fill="#dfe6f7" font-size="15">Active Directory</text></g>
+<line x1="440" y1="170" x2="610" y2="170" stroke="#2c3b78" stroke-width="4"/>
 <g id="lock" transform="translate(650 250)"><rect x="-14" y="-6" width="28" height="22" rx="4" id="lockBody"/><path d="M-8 -6 v-8 a8 8 0 0 1 16 0 v8" id="lockArc" fill="none" stroke-width="4"/></g>
-<g id="packet" opacity="0"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffb547"/><text y="4" text-anchor="middle" font-size="10" fill="#1b1200">key</text></g>
-<text id="cap" x="380" y="350" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': 'User, PC and Active Directory server' });
+<g id="packet" opacity="0"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#ffc20e"/><text y="4" text-anchor="middle" font-size="12" fill="#1b1200">key</text></g>
+<text id="cap" x="380" y="350" text-anchor="middle" fill="#22b14c" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': 'User, PC and Active Directory server' });
   const $ = (id) => scene.querySelector('#' + id);
   const log = h('ol', { class: 'log', 'aria-live': 'polite' });
   const say = (m, k = 'info') => log.prepend(h('li', { class: k }, m));
@@ -52,8 +52,8 @@ export function mountAccounts(stage, session) {
       h('div', null, 'Identity: ', h('b', { class: s.verified ? 'ok' : 'warn' }, s.verified ? 'verified' : 'not verified')),
       h('div', null, 'Groups: ', s.groups.join(', ')));
     const bad = s.locked || s.disabled;
-    $('lockBody').setAttribute('fill', bad ? '#ff6b6b' : '#5be28a');
-    $('lockArc').setAttribute('stroke', bad ? '#ff6b6b' : '#5be28a');
+    $('lockBody').setAttribute('fill', bad ? '#ff4a55' : '#3fcb6b');
+    $('lockArc').setAttribute('stroke', bad ? '#ff4a55' : '#3fcb6b');
     $('lockArc').style.transform = bad ? 'none' : 'translate(10px,-4px) rotate(18deg)';
   }
 

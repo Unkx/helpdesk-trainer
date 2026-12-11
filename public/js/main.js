@@ -87,7 +87,7 @@ function exercisePage(id) {
   app.replaceChildren(h('div', { class: 'ex' },
     h('a', { class: 'back', href: '#/' }, '← All tickets'),
     h('header', { class: 'ticket' },
-      h('div', { class: 'ticket-meta' }, h('span', { class: 'chip' }, ex.category), dots(ex.difficulty), timer),
+      h('div', { class: 'ticket-meta' }, h('span', { class: 'chip', 'data-cat': ex.category }, ex.category), dots(ex.difficulty), timer),
       h('h1', null, ex.title), h('p', null, ex.ticket)),
     stage,
     h('div', { class: 'helpbar' }, hintBtn, restart, hintList),

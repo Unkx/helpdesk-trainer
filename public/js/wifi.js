@@ -2,27 +2,27 @@ import { h, svg } from './dom.js';
 import { sleep, moveAlong } from './anim.js';
 
 const SCENE = `
-<rect width="760" height="380" fill="#121821" rx="14"/>
-<rect x="0" y="310" width="760" height="70" fill="#171f2b"/>
+<rect width="760" height="380" fill="#0f1a40" rx="14"/>
+<rect x="0" y="310" width="760" height="70" fill="#121c47"/>
 <!-- server / intranet -->
-<g transform="translate(680 120)"><rect x="-34" y="-46" width="68" height="92" rx="8" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><g fill="#3dd6c6"><rect x="-24" y="-34" width="48" height="8" rx="2"/><rect x="-24" y="-18" width="48" height="8" rx="2"/><rect x="-24" y="-2" width="48" height="8" rx="2"/></g><text y="68" text-anchor="middle" fill="#8a97aa" font-size="12">intranet.corp</text></g>
-<line x1="380" y1="120" x2="646" y2="120" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(680 120)"><rect x="-34" y="-46" width="68" height="92" rx="8" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><g fill="#22b14c"><rect x="-24" y="-34" width="48" height="8" rx="2"/><rect x="-24" y="-18" width="48" height="8" rx="2"/><rect x="-24" y="-2" width="48" height="8" rx="2"/></g><text y="68" text-anchor="middle" fill="#9fb0dc" font-size="14">intranet.corp</text></g>
+<line x1="380" y1="120" x2="646" y2="120" stroke="#2c3b78" stroke-width="4" stroke-linecap="round"/>
 <!-- access point -->
 <g transform="translate(380 120)">
-  <g id="waves" class="waves" fill="none" stroke="#3dd6c6" stroke-width="3" stroke-linecap="round"><path d="M-30 -48 a44 44 0 0 1 60 0"/><path d="M-48 -66 a70 70 0 0 1 96 0"/><path d="M-66 -84 a96 96 0 0 1 132 0"/></g>
-  <rect x="-40" y="-14" width="80" height="30" rx="8" fill="#26303f" stroke="#ffb547" stroke-width="3"/><circle cx="-20" cy="1" r="4" fill="#3dd6c6"/><circle cx="-8" cy="1" r="4" fill="#3dd6c6"/>
-  <text y="38" text-anchor="middle" fill="#c8d2e0" font-size="13">CorpWiFi (office AP)</text>
+  <g id="waves" class="waves" fill="none" stroke="#22b14c" stroke-width="3" stroke-linecap="round"><path d="M-30 -48 a44 44 0 0 1 60 0"/><path d="M-48 -66 a70 70 0 0 1 96 0"/><path d="M-66 -84 a96 96 0 0 1 132 0"/></g>
+  <rect x="-40" y="-14" width="80" height="30" rx="8" fill="#16224f" stroke="#ffc20e" stroke-width="3"/><circle cx="-20" cy="1" r="4" fill="#22b14c"/><circle cx="-8" cy="1" r="4" fill="#22b14c"/>
+  <text y="38" text-anchor="middle" fill="#dfe6f7" font-size="15">CorpWiFi (office AP)</text>
 </g>
 <!-- laptop -->
 <g id="laptop" class="laptop">
-  <rect x="-44" y="-34" width="88" height="56" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-38" y="-28" width="76" height="44" rx="2" fill="#0b1220"/>
-  <path d="M-54 22 h108 l-8 10 h-92z" fill="#5b6b82"/>
-  <text id="lapState" y="-4" text-anchor="middle" fill="#3dd6c6" font-size="11" font-family="Consolas,monospace"></text>
+  <rect x="-44" y="-34" width="88" height="56" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-38" y="-28" width="76" height="44" rx="2" fill="#070d24"/>
+  <path d="M-54 22 h108 l-8 10 h-92z" fill="#6d7fb5"/>
+  <text id="lapState" y="-4" text-anchor="middle" fill="#22b14c" font-size="13" font-family="Consolas,monospace"></text>
   <g id="bars" transform="translate(0 40)"><rect id="b1" x="-14" y="0" width="6" height="6"/><rect id="b2" x="-5" y="-4" width="6" height="10"/><rect id="b3" x="4" y="-8" width="6" height="14"/><rect id="b4" x="13" y="-12" width="6" height="18"/></g>
-  <text y="76" text-anchor="middle" fill="#c8d2e0" font-size="13">Laptop</text>
+  <text y="76" text-anchor="middle" fill="#dfe6f7" font-size="15">Laptop</text>
 </g>
-<g id="packet" opacity="0"><circle r="9" fill="#ffb547"/></g>
-<text id="caption" x="380" y="352" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>
+<g id="packet" opacity="0"><circle r="9" fill="#ffc20e"/></g>
+<text id="caption" x="380" y="352" text-anchor="middle" fill="#22b14c" font-size="14"></text>
 `;
 
 export function mountWifi(stage, session) {
@@ -67,7 +67,7 @@ export function mountWifi(stage, session) {
     lap.style.transform = `translate(${s.far ? 130 : 270}px, 250px)`;
     const sig = signal();
     if (sig !== lastSig) { lastSig = sig; const wv = $('waves'); wv.classList.remove('go'); void wv.getBoundingClientRect(); if (sig > 0) wv.classList.add('go'); }
-    for (let i = 1; i <= 4; i++) $('b' + i).setAttribute('fill', i <= sig ? '#5be28a' : '#3b475a');
+    for (let i = 1; i <= 4; i++) $('b' + i).setAttribute('fill', i <= sig ? '#3fcb6b' : '#34457f');
     $('waves').style.opacity = s.airplane ? 0.15 : 1;
     $('lapState').textContent = s.airplane ? '✈ airplane' : !s.wifiOn ? 'Wi-Fi off' : s.connected ? s.connected : 'not connected';
     toggles.replaceChildren(

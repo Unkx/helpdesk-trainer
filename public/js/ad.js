@@ -22,12 +22,12 @@ export function mountAd(stage, session) {
   const initial = JSON.stringify(s);
 
   const scene = svg(`
-<rect width="760" height="380" fill="#121821" rx="14"/>
-<g transform="translate(120 170)"><rect x="-44" y="-34" width="88" height="56" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-38" y="-28" width="76" height="44" rx="2" fill="#0b1220"/><text id="scr" y="-8" text-anchor="middle" fill="#3dd6c6" font-size="11" font-family="Consolas,monospace"></text><text id="drv" y="8" text-anchor="middle" fill="#ffb547" font-size="12" font-family="Consolas,monospace"></text><path d="M-54 22 h108 l-8 10 h-92z" fill="#5b6b82"/><text y="60" text-anchor="middle" fill="#c8d2e0" font-size="13">User PC</text></g>
-<line x1="170" y1="170" x2="560" y2="170" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-<g transform="translate(620 170)"><rect x="-42" y="-60" width="84" height="120" rx="8" fill="#26303f" stroke="#ffb547" stroke-width="3"/><g fill="#3dd6c6"><rect x="-30" y="-46" width="60" height="9" rx="2"/><rect x="-30" y="-28" width="60" height="9" rx="2"/><rect x="-30" y="-10" width="60" height="9" rx="2"/></g><text y="84" text-anchor="middle" fill="#c8d2e0" font-size="13">Domain Controller</text><text id="dcOu" y="100" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace"></text></g>
-<g id="packet" opacity="0"><rect x="-14" y="-8" width="28" height="16" rx="4" fill="#ffb547"/><text id="pkt" y="4" text-anchor="middle" font-size="10" fill="#1b1200">GPO</text></g>
-<text id="cap" x="380" y="350" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': 'User PC and domain controller' });
+<rect width="760" height="380" fill="#0f1a40" rx="14"/>
+<g transform="translate(120 170)"><rect x="-44" y="-34" width="88" height="56" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-38" y="-28" width="76" height="44" rx="2" fill="#070d24"/><text id="scr" y="-8" text-anchor="middle" fill="#22b14c" font-size="13" font-family="Consolas,monospace"></text><text id="drv" y="8" text-anchor="middle" fill="#ffc20e" font-size="14" font-family="Consolas,monospace"></text><path d="M-54 22 h108 l-8 10 h-92z" fill="#6d7fb5"/><text y="60" text-anchor="middle" fill="#dfe6f7" font-size="15">User PC</text></g>
+<line x1="170" y1="170" x2="560" y2="170" stroke="#2c3b78" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(620 170)"><rect x="-42" y="-60" width="84" height="120" rx="8" fill="#16224f" stroke="#ffc20e" stroke-width="3"/><g fill="#22b14c"><rect x="-30" y="-46" width="60" height="9" rx="2"/><rect x="-30" y="-28" width="60" height="9" rx="2"/><rect x="-30" y="-10" width="60" height="9" rx="2"/></g><text y="84" text-anchor="middle" fill="#dfe6f7" font-size="15">Domain Controller</text><text id="dcOu" y="100" text-anchor="middle" fill="#9fb0dc" font-size="13" font-family="Consolas,monospace"></text></g>
+<g id="packet" opacity="0"><rect x="-14" y="-8" width="28" height="16" rx="4" fill="#ffc20e"/><text id="pkt" y="4" text-anchor="middle" font-size="12" fill="#1b1200">GPO</text></g>
+<text id="cap" x="380" y="350" text-anchor="middle" fill="#22b14c" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': 'User PC and domain controller' });
   const $ = (id) => scene.querySelector('#' + id);
   const log = h('ol', { class: 'log', 'aria-live': 'polite' });
   const say = (m, k = 'info') => log.prepend(h('li', { class: k }, m));

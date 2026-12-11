@@ -22,14 +22,14 @@ export function mountNetPrinter(stage, session) {
   const sc = session.exercise.data.scenario;
   let s = initial(sc), failed = 0, penalty = 0, done = false, busy = false;
 
-  const scene = svg(`<rect width="760" height="380" fill="#121821" rx="14"/>
-<line x1="110" y1="210" x2="550" y2="210" stroke="#334155" stroke-width="4"/><line x1="330" y1="210" x2="330" y2="90" stroke="#334155" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><line id="lapLink" x1="330" y1="210" x2="550" y2="335" stroke="#334155" stroke-width="4"/>
-<g transform="translate(110 210)"><rect x="-34" y="-30" width="68" height="46" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-28" y="-24" width="56" height="34" rx="2" fill="#0b1220"/><rect x="-24" y="25" width="48" height="6" rx="3" fill="#5b6b82"/><text y="54" text-anchor="middle" fill="#c8d2e0" font-size="13">Your PC</text><text y="70" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace">192.168.10.25</text></g>
-<g transform="translate(330 210)"><rect x="-48" y="-16" width="96" height="32" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><g fill="#3dd6c6"><rect x="-38" y="-6" width="9" height="12"/><rect x="-24" y="-6" width="9" height="12"/><rect x="-10" y="-6" width="9" height="12"/><rect x="4" y="-6" width="9" height="12"/></g><text y="38" text-anchor="middle" fill="#c8d2e0" font-size="13">Switch</text></g>
-<g id="nPrinter" class="node" transform="translate(550 210)"><rect x="-30" y="-6" width="60" height="30" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-18" y="-24" width="36" height="18" rx="2" fill="#f4f6fa" opacity=".85"/><rect x="-20" y="12" width="40" height="6" fill="#0b1220"/><text y="46" text-anchor="middle" fill="#c8d2e0" font-size="13">Printer</text><text id="pIp" y="62" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace"></text></g>
-<g transform="translate(330 70)"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="#26303f" stroke="#7aa2ff" stroke-width="3"/><g fill="#7aa2ff"><rect x="-24" y="-14" width="48" height="6" rx="2"/><rect x="-24" y="-2" width="48" height="6" rx="2"/></g><text y="44" text-anchor="middle" fill="#c8d2e0" font-size="13">DNS server</text></g>
-<g id="lap" transform="translate(550 335)"><rect x="-26" y="-18" width="52" height="30" rx="5" fill="#26303f" stroke="#ff6b6b" stroke-width="3"/><text y="32" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace">Meeting laptop 192.168.10.50</text></g>
-<g id="fx"></g><g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/></g><text id="cap" x="380" y="20" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`,
+  const scene = svg(`<rect width="760" height="380" fill="#0f1a40" rx="14"/>
+<line x1="110" y1="210" x2="550" y2="210" stroke="#2c3b78" stroke-width="4"/><line x1="330" y1="210" x2="330" y2="90" stroke="#2c3b78" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><line id="lapLink" x1="330" y1="210" x2="550" y2="335" stroke="#2c3b78" stroke-width="4"/>
+<g transform="translate(110 210)"><rect x="-34" y="-30" width="68" height="46" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-28" y="-24" width="56" height="34" rx="2" fill="#070d24"/><rect x="-24" y="25" width="48" height="6" rx="3" fill="#6d7fb5"/><text y="54" text-anchor="middle" fill="#dfe6f7" font-size="15">Your PC</text><text y="70" text-anchor="middle" fill="#9fb0dc" font-size="13" font-family="Consolas,monospace">192.168.10.25</text></g>
+<g transform="translate(330 210)"><rect x="-48" y="-16" width="96" height="32" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><g fill="#22b14c"><rect x="-38" y="-6" width="9" height="12"/><rect x="-24" y="-6" width="9" height="12"/><rect x="-10" y="-6" width="9" height="12"/><rect x="4" y="-6" width="9" height="12"/></g><text y="38" text-anchor="middle" fill="#dfe6f7" font-size="15">Switch</text></g>
+<g id="nPrinter" class="node" transform="translate(550 210)"><rect x="-30" y="-6" width="60" height="30" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/><rect x="-18" y="-24" width="36" height="18" rx="2" fill="#ffffff" opacity=".85"/><rect x="-20" y="12" width="40" height="6" fill="#070d24"/><text y="46" text-anchor="middle" fill="#dfe6f7" font-size="15">Printer</text><text id="pIp" y="62" text-anchor="middle" fill="#9fb0dc" font-size="13" font-family="Consolas,monospace"></text></g>
+<g transform="translate(330 70)"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="#16224f" stroke="#4f86ff" stroke-width="3"/><g fill="#4f86ff"><rect x="-24" y="-14" width="48" height="6" rx="2"/><rect x="-24" y="-2" width="48" height="6" rx="2"/></g><text y="44" text-anchor="middle" fill="#dfe6f7" font-size="15">DNS server</text></g>
+<g id="lap" transform="translate(550 335)"><rect x="-26" y="-18" width="52" height="30" rx="5" fill="#16224f" stroke="#ff4a55" stroke-width="3"/><text y="32" text-anchor="middle" fill="#9fb0dc" font-size="13" font-family="Consolas,monospace">Meeting laptop 192.168.10.50</text></g>
+<g id="fx"></g><g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffc20e"/></g><text id="cap" x="380" y="20" text-anchor="middle" fill="#22b14c" font-size="14"></text>`,
     { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': 'PC, switch, DNS server and network printer' });
   const $ = (id) => scene.querySelector('#' + id);
   const log = h('ol', { class: 'log', 'aria-live': 'polite' });
@@ -66,7 +66,7 @@ export function mountNetPrinter(stage, session) {
 
   function clearMarks() { $('badges').replaceChildren(); $('fx').replaceChildren(); $('fx2').replaceChildren(); }
   const badge = (node, good) => { const p = POS[node]; ring($('fx2'), p, good); $('badges').replaceChildren(...svg(`<g class="badge ${good ? 'good' : 'bad'}" transform="translate(${p.x + 34} ${p.y - 40})"><circle r="12"/><text y="5" text-anchor="middle">${good ? '✓' : '✗'}</text></g>`).childNodes); };
-  async function travel(path, color = '#ffb547') {
+  async function travel(path, color = '#ffc20e') {
     const pk = $('packet'); pk.querySelector('circle').setAttribute('fill', color); pk.setAttribute('opacity', 1);
     await moveAlong(pk, path.map((n) => POS[n]), 380); pk.setAttribute('opacity', 0);
   }
@@ -79,7 +79,7 @@ export function mountNetPrinter(stage, session) {
 
   async function lookup(name, announce = true) {
     const r = resolve(name);
-    if (!isIp(name)) { if (announce) out(`C:\\> nslookup ${name}`); await travel(['pc', 'switch', 'dns']); await travel(['dns', 'switch', 'pc'], '#7aa2ff'); }
+    if (!isIp(name)) { if (announce) out(`C:\\> nslookup ${name}`); await travel(['pc', 'switch', 'dns']); await travel(['dns', 'switch', 'pc'], '#4f86ff'); }
     return r;
   }
 

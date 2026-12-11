@@ -12,41 +12,41 @@ const FAULTS = {
 
 const SCENE = `
 <defs>
-  <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3647"/><stop offset="1" stop-color="#1c2431"/></linearGradient>
+  <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25326a"/><stop offset="1" stop-color="#16224f"/></linearGradient>
 </defs>
-<rect width="760" height="380" fill="#121821" rx="14"/>
-<rect x="0" y="300" width="760" height="80" fill="#171f2b"/>
+<rect width="760" height="380" fill="#0f1a40" rx="14"/>
+<rect x="0" y="300" width="760" height="80" fill="#121c47"/>
 <!-- wall socket -->
-<g transform="translate(676 74)"><rect x="-26" y="-34" width="52" height="68" rx="8" fill="#e8ecf2"/><rect x="-12" y="-14" width="6" height="12" fill="#2a3340"/><rect x="6" y="-14" width="6" height="12" fill="#2a3340"/></g>
+<g transform="translate(676 74)"><rect x="-26" y="-34" width="52" height="68" rx="8" fill="#ffffff"/><rect x="-12" y="-14" width="6" height="12" fill="#25326a"/><rect x="6" y="-14" width="6" height="12" fill="#25326a"/></g>
 <!-- computer -->
 <g>
-  <rect x="40" y="120" width="170" height="116" rx="8" fill="url(#pg)" stroke="#475569" stroke-width="3"/>
-  <rect x="50" y="130" width="150" height="96" rx="3" fill="#0b1220"/>
-  <text id="pcText" x="125" y="184" text-anchor="middle" fill="#3dd6c6" font-size="13" font-family="Consolas,monospace">Ready</text>
-  <rect x="110" y="236" width="30" height="26" fill="#475569"/><rect x="85" y="262" width="80" height="8" rx="4" fill="#475569"/>
-  <rect x="50" y="288" width="150" height="14" rx="4" fill="#2b3647"/>
-  <text x="125" y="108" text-anchor="middle" fill="#8a97aa" font-size="12">Anna's PC</text>
+  <rect x="40" y="120" width="170" height="116" rx="8" fill="url(#pg)" stroke="#3d4f93" stroke-width="3"/>
+  <rect x="50" y="130" width="150" height="96" rx="3" fill="#070d24"/>
+  <text id="pcText" x="125" y="184" text-anchor="middle" fill="#22b14c" font-size="15" font-family="Consolas,monospace">Ready</text>
+  <rect x="110" y="236" width="30" height="26" fill="#3d4f93"/><rect x="85" y="262" width="80" height="8" rx="4" fill="#3d4f93"/>
+  <rect x="50" y="288" width="150" height="14" rx="4" fill="#25326a"/>
+  <text x="125" y="108" text-anchor="middle" fill="#9fb0dc" font-size="14">Anna's PC</text>
 </g>
 <!-- data cable (PC -> printer) -->
-<path d="M205 214 C 300 214 330 276 428 262" stroke="#7aa2ff" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g id="dataPlug" class="plug"><rect x="418" y="252" width="22" height="20" rx="3" fill="#7aa2ff"/></g>
+<path d="M205 214 C 300 214 330 276 428 262" stroke="#4f86ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g id="dataPlug" class="plug"><rect x="418" y="252" width="22" height="20" rx="3" fill="#4f86ff"/></g>
 <g class="hot" data-action="cable"><rect x="396" y="236" width="56" height="48" fill="transparent"/><title>Data cable</title></g>
 <!-- printer body -->
 <g>
-  <rect x="440" y="176" width="230" height="116" rx="12" fill="url(#pg)" stroke="#5b6b82" stroke-width="3"/>
-  <rect x="460" y="150" width="190" height="34" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/>
-  <rect x="470" y="167" width="170" height="6" rx="3" fill="#0b1220"/>
-  <text x="555" y="136" text-anchor="middle" fill="#8a97aa" font-size="12">Office printer</text>
+  <rect x="440" y="176" width="230" height="116" rx="12" fill="url(#pg)" stroke="#6d7fb5" stroke-width="3"/>
+  <rect x="460" y="150" width="190" height="34" rx="6" fill="#16224f" stroke="#6d7fb5" stroke-width="3"/>
+  <rect x="470" y="167" width="170" height="6" rx="3" fill="#070d24"/>
+  <text x="555" y="136" text-anchor="middle" fill="#9fb0dc" font-size="14">Office printer</text>
   <circle id="led" cx="640" cy="204" r="7" class="led"/>
-  <g class="hot" data-action="power"><circle cx="612" cy="204" r="11" fill="#3b475a" stroke="#8a97aa" stroke-width="2"/><path d="M612 197v8M607 199a7 7 0 1 0 10 0" stroke="#e6edf7" stroke-width="2" fill="none" stroke-linecap="round"/><title>Power button</title></g>
-  <g class="hot" data-action="toner"><rect id="tonerBox" x="462" y="196" width="60" height="36" rx="5" fill="#1b2433" stroke="#8a97aa" stroke-width="2"/><rect id="tonerFill" x="470" y="204" width="44" height="20" rx="3" fill="#ffb547"/><text x="492" y="246" text-anchor="middle" fill="#8a97aa" font-size="10">toner</text><title>Toner cartridge</title></g>
-  <g class="hot" data-action="paper"><rect id="tray" x="470" y="256" width="170" height="28" rx="5" fill="#1b2433" stroke="#8a97aa" stroke-width="2"/><rect id="trayPaper" x="480" y="261" width="150" height="14" rx="2" fill="#f4f6fa"/><title>Paper tray</title></g>
+  <g class="hot" data-action="power"><circle cx="612" cy="204" r="11" fill="#34457f" stroke="#9fb0dc" stroke-width="2"/><path d="M612 197v8M607 199a7 7 0 1 0 10 0" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/><title>Power button</title></g>
+  <g class="hot" data-action="toner"><rect id="tonerBox" x="462" y="196" width="60" height="36" rx="5" fill="#16224f" stroke="#9fb0dc" stroke-width="2"/><rect id="tonerFill" x="470" y="204" width="44" height="20" rx="3" fill="#ffc20e"/><text x="492" y="246" text-anchor="middle" fill="#9fb0dc" font-size="12">toner</text><title>Toner cartridge</title></g>
+  <g class="hot" data-action="paper"><rect id="tray" x="470" y="256" width="170" height="28" rx="5" fill="#16224f" stroke="#9fb0dc" stroke-width="2"/><rect id="trayPaper" x="480" y="261" width="150" height="14" rx="2" fill="#ffffff"/><title>Paper tray</title></g>
   <!-- paper coming out -->
-  <g id="sheet" class="sheet"><rect x="480" y="108" width="130" height="64" rx="3" fill="#f4f6fa" stroke="#cbd2dc"/><g id="sheetText" opacity="0"><rect x="492" y="120" width="90" height="4" fill="#334"/><rect x="492" y="130" width="106" height="4" fill="#334"/><rect x="492" y="140" width="70" height="4" fill="#334"/></g></g>
+  <g id="sheet" class="sheet"><rect x="480" y="108" width="130" height="64" rx="3" fill="#ffffff" stroke="#dfe6f7"/><g id="sheetText" opacity="0"><rect x="492" y="120" width="90" height="4" fill="#2c3b78"/><rect x="492" y="130" width="106" height="4" fill="#2c3b78"/><rect x="492" y="140" width="70" height="4" fill="#2c3b78"/></g></g>
 </g>
 <!-- power cable -->
-<path d="M670 262 C 720 262 712 140 676 108" stroke="#e8ecf2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
-<g id="powerPlug" class="plug"><rect x="662" y="96" width="30" height="22" rx="4" fill="#e8ecf2"/></g>
+<path d="M670 262 C 720 262 712 140 676 108" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+<g id="powerPlug" class="plug"><rect x="662" y="96" width="30" height="22" rx="4" fill="#ffffff"/></g>
 <g class="hot" data-action="power-cable"><rect x="650" y="84" width="54" height="50" fill="transparent"/><title>Power cable</title></g>
 `;
 
