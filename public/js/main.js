@@ -21,7 +21,7 @@ function home() {
       h('p', null, 'Pick a ticket, diagnose the fault, and watch your fix travel through the network. Your progress lives in a SQLite database inside this browser.'),
       h('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': exercises.length, 'aria-valuenow': done },
         h('div', { style: `width:${exercises.length ? (done / exercises.length) * 100 : 0}%` }), h('span', null, `${done} / ${exercises.length} tickets solved`))),
-    cats.map((cat) => h('section', null,
+    ...cats.map((cat) => h('section', null,
       h('h2', { class: 'cat' }, cat),
       h('div', { class: 'cards' }, exercises.filter((e) => e.category === cat).map((e) => {
         const p = prog[e.id], g = globalStats[e.id];
