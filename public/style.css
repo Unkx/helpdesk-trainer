@@ -104,3 +104,15 @@ dialog[open] { animation: pop2 .35s cubic-bezier(.3,1.4,.5,1); } @keyframes pop2
 dialog .btnrow { justify-content: center; margin-top: 16px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* wifi + accounts */
+.laptop { transition: transform 1s cubic-bezier(.4,0,.2,1); }
+.waves path { animation: wave 2s ease-out infinite; opacity: 0; } .waves path:nth-child(2) { animation-delay: .35s; } .waves path:nth-child(3) { animation-delay: .7s; }
+@keyframes wave { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.toggles { display: flex; gap: 18px; flex-wrap: wrap; } .tgl { cursor: pointer; } .tgl input { accent-color: var(--teal); width: 16px; height: 16px; }
+.nets { display: flex; flex-direction: column; gap: 6px; } .net { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 14px; } .net.on { border-color: var(--teal); } .net .row { display: flex; gap: 6px; }
+.pwbox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 14px; } .pwbox input { font: 14px var(--mono); background: #0b1220; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; flex: 1; min-width: 140px; }
+.note { margin: 10px 0; padding: 8px 10px; background: #2b2410; border-left: 3px solid var(--amber); border-radius: 6px; font-size: 13px; }
+.usercard { background: #0b1220; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; display: grid; gap: 3px; }
+select { font: inherit; font-size: 14px; background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; padding: 7px; }
+[hidden] { display: none !important; }

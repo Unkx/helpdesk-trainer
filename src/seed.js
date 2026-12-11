@@ -137,4 +137,196 @@ export const exercises = [
       goalText: 'The LAN mask is 255.255.255.0.',
     },
   },
+  {
+    id: 'ip-typo',
+    category: 'Networking',
+    difficulty: 1,
+    title: 'One wrong digit',
+    summary: 'A typo in the third octet puts the PC in another network.',
+    ticket:
+      'Ticket #1110 — New desk, static IP 192.168.10.77 was entered by a colleague, yet nothing works. Compare what is configured with the standard before touching anything else.',
+    hints: [
+      'Run ipconfig and read the address digit by digit.',
+      'Same /24 means the first three octets must match the router 192.168.10.1.',
+      'Fix the IP to 192.168.10.77 and Apply.',
+    ],
+    kind: 'ip',
+    data: {
+      cfg: { dhcp: false, ip: '192.168.100.77', mask: '255.255.255.0', gateway: '192.168.10.1', dns: '8.8.8.8' },
+      goal: { dhcp: false, ip: '192.168.10.77' },
+      goalText: 'The desk standard in the ticket is 192.168.10.77.',
+    },
+  },
+  {
+    id: 'ip-broadcast',
+    category: 'Networking',
+    difficulty: 2,
+    title: 'An address that cannot be a host',
+    summary: 'The PC was given the broadcast address of the subnet.',
+    ticket:
+      'Ticket #1118 — Someone set 192.168.10.255 on a lab PC. Explain to yourself why it fails, then assign a valid address from the free range .100 – .199.',
+    hints: [
+      'In a /24, .0 is the network address and .255 is the broadcast address.',
+      'Neither can be given to a host.',
+      'Choose an address between .100 and .199 and Apply.',
+    ],
+    kind: 'ip',
+    data: {
+      cfg: { dhcp: false, ip: '192.168.10.255', mask: '255.255.255.0', gateway: '192.168.10.1', dns: '8.8.8.8' },
+      goal: { dhcp: false, ipRange: [100, 199] },
+      goalText: 'Use a host address from .100 to .199.',
+    },
+  },
+  {
+    id: 'ip-nodns',
+    category: 'Networking',
+    difficulty: 1,
+    title: 'No DNS server configured',
+    summary: 'The IP side is perfect but the DNS field is empty.',
+    ticket:
+      'Ticket #1125 — "I can ping addresses but typing a web address gives an error." Confirm with ping, then fix.',
+    hints: [
+      'Ping 8.8.8.8 first, then google.com.',
+      'An empty DNS field means the PC cannot turn names into addresses.',
+      'Use 192.168.10.1 (router) or 8.8.8.8.',
+    ],
+    kind: 'ip',
+    data: {
+      cfg: { dhcp: false, ip: '192.168.10.64', mask: '255.255.255.0', gateway: '192.168.10.1', dns: '' },
+      goal: { dhcp: false, dnsValid: true },
+      goalText: 'Configure a reachable DNS server.',
+    },
+  },
+  {
+    id: 'ip-multi',
+    category: 'Networking',
+    difficulty: 3,
+    title: 'Everything is wrong',
+    summary: 'Three faults at once: mask, gateway and DNS. Isolate them one by one.',
+    ticket:
+      'Ticket #1133 — A PC was restored from an old backup of another office. Keep IP 192.168.10.88 but make it a fully working member of this network.',
+    hints: [
+      'Fix in layers: mask first (can you reach the router?), then gateway (internet by IP?), then DNS (names?).',
+      'The mask is 255.255.255.0 and the gateway 192.168.10.1.',
+      'DNS can be 192.168.10.1 or 8.8.8.8.',
+    ],
+    kind: 'ip',
+    data: {
+      cfg: { dhcp: false, ip: '192.168.10.88', mask: '255.255.255.240', gateway: '10.0.0.1', dns: '10.0.0.53' },
+      goal: { dhcp: false, ip: '192.168.10.88', mask: '255.255.255.0', gateway: '192.168.10.1', dnsValid: true },
+      goalText: 'Keep .88 and fix mask, gateway and DNS.',
+    },
+  },
+  {
+    id: 'wifi-laptop',
+    category: 'Wi-Fi',
+    difficulty: 1,
+    title: 'Laptop will not use Wi-Fi',
+    summary: 'Airplane mode, switched-off adapter, stale password, wrong network or bad signal.',
+    ticket:
+      'Ticket #1140 — "My laptop cannot open the intranet." Corporate network is CorpWiFi. The password was changed on Monday to Tulip-Harbor-77. Find the cause (it differs each run) and get the intranet loading.',
+    hints: [
+      'Check the quick settings first: airplane mode and the Wi-Fi switch.',
+      'Look at which network is connected — guest networks cannot reach the intranet.',
+      'A saved network with an old password must be forgotten before reconnecting.',
+    ],
+    kind: 'wifi',
+    data: { faults: ['airplane', 'wifiOff', 'stalePw', 'guest', 'far'], ssid: 'CorpWiFi', password: 'Tulip-Harbor-77' },
+  },
+  {
+    id: 'acct-lockout',
+    category: 'Accounts',
+    difficulty: 2,
+    title: 'User cannot log in',
+    summary: 'Locked, disabled, forgotten password or missing group — and always verify the caller first.',
+    ticket:
+      'Ticket #1150 — Jana Novak (Finance) calls: "I cannot get into my work account." Different cause each run. Policy: verify the caller\'s identity BEFORE changing anything, and never grant more access than the ticket needs.',
+    hints: [
+      'Click "Ask Jana to log in" to read the exact error message.',
+      'Verify identity (employee ID + manager) before any change.',
+      'If login works but a folder is denied, it is a group membership problem — add only the group named in the error.',
+    ],
+    kind: 'accounts',
+    data: { faults: ['locked', 'disabled', 'forgot', 'noaccess'] },
+  },
+  {
+    id: 'ad-gpo-ou',
+    category: 'Active Directory',
+    difficulty: 2,
+    title: 'Network drive missing (wrong OU)',
+    summary: 'Group Policy maps drives per OU. The new user sits in the wrong one.',
+    ticket:
+      'Ticket #1201 — Tomas started in Sales last week but his S: drive never appeared. Group Policy for Sales is linked to the "Sales" OU. Find out where his account lives, fix it, and prove it with gpupdate.',
+    hints: [
+      'Run the PC test first: gpresult tells you which OU the user is in.',
+      'GPOs apply to the OU an object is in, not to security groups.',
+      'Move user t.maly to the Sales OU, then run gpupdate /force again.',
+    ],
+    kind: 'ad',
+    data: { scenario: 'gpo' },
+  },
+  {
+    id: 'ad-trust',
+    category: 'Active Directory',
+    difficulty: 2,
+    title: 'Trust relationship failed',
+    summary: 'A PC lost its secure channel with the domain.',
+    ticket:
+      'Ticket #1207 — A restored-from-snapshot PC shows: "The trust relationship between this workstation and the primary domain failed." The user account is fine. Fix the machine, not the person.',
+    hints: [
+      'The computer has its own account and password in AD, separate from the user.',
+      'Resetting the user password will not help.',
+      'Reset the computer account (or rejoin the PC to the domain).',
+    ],
+    kind: 'ad',
+    data: { scenario: 'trust' },
+  },
+  {
+    id: 'ad-time',
+    category: 'Active Directory',
+    difficulty: 3,
+    title: 'Kerberos clock skew',
+    summary: 'Logins fail with a cryptic error because the PC clock is hours off.',
+    ticket:
+      'Ticket #1213 — After a BIOS battery change a PC cannot sign in: "There is a time difference between the client and server." Kerberos tolerates only 5 minutes of drift.',
+    hints: [
+      'Kerberos tickets carry timestamps. Too much drift and the domain controller rejects them.',
+      'Domain PCs normally sync time from a domain controller.',
+      'Use "Sync time with domain" (w32tm /resync).',
+    ],
+    kind: 'ad',
+    data: { scenario: 'skew' },
+  },
+  {
+    id: 'ad-newhire',
+    category: 'Active Directory',
+    difficulty: 2,
+    title: 'Onboard a new employee',
+    summary: 'Create the account in the right OU with least-privilege groups.',
+    ticket:
+      'Ticket #1220 — HR: "Peter Kowal (username p.kowal) joins Sales on Monday." Create the account in the Sales OU, add only the Sales-Share group, and force a password change at first login. Never give admin rights.',
+    hints: [
+      'Type the username, pick the Sales OU and press Create user.',
+      'Add Sales-Share; do not add Domain-Admins.',
+      'Reset the password so the user must change it at first sign-in (verify the HR request first).',
+    ],
+    kind: 'ad',
+    data: { scenario: 'newhire' },
+  },
+  {
+    id: 'ad-leaver',
+    category: 'Active Directory',
+    difficulty: 3,
+    title: 'Offboard a leaver',
+    summary: 'Disable, strip access and move — never delete straight away.',
+    ticket:
+      'Ticket #1226 — HR: "Martin Wisniewski (m.wisniewski) left the company today." Offboard him following policy: disable the account, remove his group access, and move him to the Disabled-Users OU. Do NOT delete the account: his mailbox is under 30-day retention.',
+    hints: [
+      'Disabling is reversible; deleting is not.',
+      'Remove Finance-Share and VPN-Users; Domain-Users stays.',
+      'Move the account to the Disabled-Users OU and use the checklist button to confirm.',
+    ],
+    kind: 'ad',
+    data: { scenario: 'leaver' },
+  },
 ];

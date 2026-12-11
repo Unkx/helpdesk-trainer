@@ -8,7 +8,10 @@ Hands-on, animated exercises for learning first-line IT support.
 | Set a static IP | IP / mask / gateway / DNS |
 | Stuck on 169.254.x.x | DHCP (animated Discover/Offer/Request/Ack) |
 | Duplicate IP | Static ranges, conflicts |
-| Wrong gateway / wrong DNS / wrong mask | Isolating the broken hop with `ping` (packet animation shows where it dies) |
+| Wrong gateway / DNS / mask, typo, broadcast address, missing DNS, 3 faults at once | Isolating the broken hop with `ping` (packet animation shows where it dies) |
+| Laptop will not use Wi-Fi (random: airplane, adapter off, stale password, guest network, weak signal) | Wi-Fi troubleshooting |
+| User cannot log in (random: locked, disabled, forgotten password, missing group) | Accounts, identity verification, least privilege |
+| Active Directory: wrong OU / GPO, trust relationship failed, Kerberos clock skew, onboard a new hire, offboard a leaver | AD administration and policy |
 
 ## Databases
 

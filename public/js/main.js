@@ -3,8 +3,11 @@ import * as api from './api.js';
 import * as store from './store.js';
 import { mountPrinter } from './printer.js';
 import { mountIp } from './ipnet.js';
+import { mountWifi } from './wifi.js';
+import { mountAccounts } from './accounts.js';
+import { mountAd } from './ad.js';
 
-const ENGINES = { printer: mountPrinter, ip: mountIp };
+const ENGINES = { printer: mountPrinter, ip: mountIp, wifi: mountWifi, accounts: mountAccounts, ad: mountAd };
 const app = document.getElementById('app');
 let exercises = [], globalStats = {}, cleanup = null, storeInfo = { persistent: true };
 
