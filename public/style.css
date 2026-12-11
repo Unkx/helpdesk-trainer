@@ -25,9 +25,9 @@
 .scene [stroke="#6d7fb5"] { stroke: var(--devline); } .scene [stroke="#2c3b78"], .scene [stroke="#3d4f93"] { stroke: var(--idle); } .scene [stroke="#2a4aa8"] { stroke: var(--link); }
 .scene [stroke="#dfe6f7"] { stroke: var(--txt); } .scene [stroke="#9fb0dc"] { stroke: var(--txt2); } .scene [stroke="#4f86ff"] { stroke: var(--blue); }
 .scene [stroke="#25326a"], .scene [stroke="#34457f"] { stroke: var(--idle); } .scene [stroke="#16224f"] { stroke: var(--dev); }
-.themebtn { font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1.5px solid var(--edge); border-radius: 99px; padding: 4px 12px; cursor: pointer; margin-left: 10px; }
+.themebtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 96px; line-height: 1; font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1.5px solid var(--edge); border-radius: 99px; padding: 7px 14px; cursor: pointer; }
 .themebtn:hover { background: var(--hover); }
-.top .right { display: flex; align-items: center; }
+.top .right { display: flex; align-items: center; gap: 10px; } .top nav { align-items: center; } .themebtn svg { flex: none; display: block; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); min-height: 100vh; display: flex; flex-direction: column; }
 a { color: var(--blue); }
