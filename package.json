@@ -1,0 +1,16 @@
+{
+  "name": "helpdesk-trainer",
+  "version": "1.0.0",
+  "description": "Interactive helpdesk troubleshooting exercises with animations. SQLite on the server, SQLite (sql.js) in each visitor's browser.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "postinstall": "node scripts/vendor.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "sql.js": "^1.12.0"
+  }
+}
