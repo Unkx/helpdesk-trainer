@@ -1,6 +1,8 @@
 // Exercise catalogue. Seeded into the server's SQLite database on startup.
 // `kind` selects the client-side engine; `data` is engine-specific configuration.
-export const exercises = [
+import { itExercises } from './seed-it.js';
+
+const base = [
   {
     id: 'printer-not-printing',
     category: 'Printers',
@@ -502,3 +504,5 @@ export const exercises = [
     data: { scenario: "typo" },
   },
 ];
+
+export const exercises = [...base, ...itExercises];

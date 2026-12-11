@@ -174,3 +174,5 @@ select { font: inherit; font-size: 14px; background: var(--panel2); color: var(-
 
 /* narrow screens: the map scrolls sideways at a readable size; say so */
 @media (max-width: 640px) { .scene-wrap::after { content: "Swipe the map sideways 94"; display: block; margin-top: 8px; font: 600 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); } }
+
+.scene text.ok { fill: var(--green); } .scene text.bad { fill: var(--red); }

@@ -9,8 +9,9 @@ import { mountAccounts } from './accounts.js';
 import { mountAd } from './ad.js';
 import { mountSwitch } from './switch.js';
 import { mountNetPrinter } from './netprinter.js';
+import { mountTriage } from './triage.js';
 
-const ENGINES = { printer: mountPrinter, ip: mountIp, wifi: mountWifi, accounts: mountAccounts, ad: mountAd, switch: mountSwitch, netprinter: mountNetPrinter };
+const ENGINES = { printer: mountPrinter, ip: mountIp, wifi: mountWifi, accounts: mountAccounts, ad: mountAd, switch: mountSwitch, netprinter: mountNetPrinter, triage: mountTriage };
 const app = document.getElementById('app');
 let exercises = [], globalStats = {}, cleanup = null, storeInfo = { persistent: true };
 

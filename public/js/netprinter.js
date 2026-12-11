@@ -15,6 +15,9 @@ function initial(sc) {
   if (sc === 'subnet') s.printer = { mode: 'static', ip: '192.168.1.50', mask: '255.255.255.0', gw: '192.168.1.1' };
   if (sc === 'conflict') s.conflict = true;
   if (sc === 'typo') s.port = 'pritner01.corp';
+  if (sc === 'mask') s.printer.mask = '255.255.255.192';
+  if (sc === 'iptypo') s.port = '192.168.10.5';
+  if (sc === 'newprinter') { s.printer = { mode: 'static', ip: '169.254.18.44', mask: '255.255.0.0', gw: '' }; s.port = ''; }
   return s;
 }
 
@@ -53,7 +56,7 @@ export function mountNetPrinter(stage, session) {
       h('h3', null, 'Your notes'), log)));
 
   const isIp = (x) => validIp(x);
-  const resolve = (name) => (isIp(name) ? { ip: name } : name.trim().toLowerCase() === HOST ? { ip: s.dns, viaDns: true } : { err: `Non-existent domain: ${name}` });
+  const resolve = (name) => (!name.trim() ? { err: 'No printer address is set in the port' } : isIp(name) ? { ip: name } : name.trim().toLowerCase() === HOST ? { ip: s.dns, viaDns: true } : { err: `Non-existent domain: ${name}` });
   const printerOnLan = () => isIp(s.printer.ip) && sameSubnet(s.printer.ip, NET.network, '255.255.255.0');
   function reach(ip) {
     if (ip === '192.168.10.50' && s.conflict && s.printer.ip === ip) return { ok: false, node: 'printer', msg: 'Duplicate IP: the printer and the Meeting laptop both claim 192.168.10.50. Replies come randomly from either.' };
@@ -121,6 +124,11 @@ export function mountNetPrinter(stage, session) {
         if (!t.ok) { failed++; say(`Print job failed. ${t.msg}`, 'bad'); return; }
         // working. Check workaround penalties
         if (sc === 'dns' && isIp(s.port)) penalty += 10;
+        if (sc === 'newprinter') {
+          const last = Number(s.printer.ip.split('.')[3]);
+          if (!(last >= 51 && last <= 59)) { penalty += 10; say('Works, but the reserved printer range is 192.168.10.51–.59; this address may be handed out to a PC later.', 'warn'); }
+          if (s.printer.gw !== '192.168.10.1') { penalty += 3; say('Gateway is missing or wrong: scan-to-email and updates would fail.', 'warn'); }
+        }
         if (sc === 'oldip' && s.printer.mode === 'dhcp') penalty += 5;
         say('A test page slides out of the printer. Solved!', 'ok');
         const extra = sc === 'dns' && isIp(s.port) ? ' Workaround: IP in the port works until the printer moves again; fixing DNS is cleaner.' : sc === 'oldip' && s.printer.mode === 'dhcp' ? ' The printer is still on DHCP, so it may change address again — a static IP or DHCP reservation is safer.' : '';
