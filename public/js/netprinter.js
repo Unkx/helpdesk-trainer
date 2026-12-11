@@ -1,5 +1,5 @@
 import { h, svg } from './dom.js';
-import { sleep, moveAlong } from './anim.js';
+import { sleep, moveAlong, trail, ring } from './anim.js';
 import { validIp, validMask, sameSubnet, NET } from './netlogic.js';
 
 const POS = { pc: { x: 110, y: 210 }, switch: { x: 330, y: 210 }, printer: { x: 550, y: 210 }, dns: { x: 330, y: 70 }, laptop: { x: 550, y: 335 } };
@@ -29,7 +29,7 @@ export function mountNetPrinter(stage, session) {
 <g id="nPrinter" class="node" transform="translate(550 210)"><rect x="-30" y="-6" width="60" height="30" rx="6" fill="#26303f" stroke="#5b6b82" stroke-width="3"/><rect x="-18" y="-24" width="36" height="18" rx="2" fill="#f4f6fa" opacity=".85"/><rect x="-20" y="12" width="40" height="6" fill="#0b1220"/><text y="46" text-anchor="middle" fill="#c8d2e0" font-size="13">Printer</text><text id="pIp" y="62" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace"></text></g>
 <g transform="translate(330 70)"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="#26303f" stroke="#7aa2ff" stroke-width="3"/><g fill="#7aa2ff"><rect x="-24" y="-14" width="48" height="6" rx="2"/><rect x="-24" y="-2" width="48" height="6" rx="2"/></g><text y="44" text-anchor="middle" fill="#c8d2e0" font-size="13">DNS server</text></g>
 <g id="lap" transform="translate(550 335)"><rect x="-26" y="-18" width="52" height="30" rx="5" fill="#26303f" stroke="#ff6b6b" stroke-width="3"/><text y="32" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace">Meeting laptop 192.168.10.50</text></g>
-<g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/></g><text id="cap" x="380" y="20" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`,
+<g id="fx"></g><g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/></g><text id="cap" x="380" y="20" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`,
     { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': 'PC, switch, DNS server and network printer' });
   const $ = (id) => scene.querySelector('#' + id);
   const log = h('ol', { class: 'log', 'aria-live': 'polite' });
@@ -64,7 +64,8 @@ export function mountNetPrinter(stage, session) {
     return { ok: true, node: 'printer', msg: `Reply from ${ip}: bytes=32 time<1ms` };
   }
 
-  const badge = (node, good) => { const p = POS[node]; $('badges').replaceChildren(...svg(`<g class="badge ${good ? 'good' : 'bad'}" transform="translate(${p.x + 34} ${p.y - 40})"><circle r="12"/><text y="5" text-anchor="middle">${good ? '✓' : '✗'}</text></g>`).childNodes); };
+  function clearMarks() { $('badges').replaceChildren(); $('fx').replaceChildren(); $('fx2').replaceChildren(); }
+  const badge = (node, good) => { const p = POS[node]; ring($('fx2'), p, good); $('badges').replaceChildren(...svg(`<g class="badge ${good ? 'good' : 'bad'}" transform="translate(${p.x + 34} ${p.y - 40})"><circle r="12"/><text y="5" text-anchor="middle">${good ? '✓' : '✗'}</text></g>`).childNodes); };
   async function travel(path, color = '#ffb547') {
     const pk = $('packet'); pk.querySelector('circle').setAttribute('fill', color); pk.setAttribute('opacity', 1);
     await moveAlong(pk, path.map((n) => POS[n]), 380); pk.setAttribute('opacity', 0);
@@ -87,7 +88,7 @@ export function mountNetPrinter(stage, session) {
     const r = await lookup(s.port, false);
     if (r.err) { out(`Ping request could not find host ${s.port}. Please check the name and try again.`, 'bad'); badge('dns', false); return false; }
     if (!isIp(s.port)) out(`Pinging ${s.port} [${r.ip}] (from DNS)`);
-    const t = reach(r.ip); await travel(['pc', 'switch', t.node === 'laptop' ? 'laptop' : 'printer']);
+    const t = reach(r.ip); const hop = ['pc', 'switch', t.node === 'laptop' ? 'laptop' : 'printer']; trail($('fx'), hop.map((n) => POS[n]), t.ok, (hop.length - 1) * 380); await travel(hop);
     badge(t.node, t.ok); out(t.msg, t.ok ? 'ok' : 'bad'); return t.ok;
   }
 
@@ -112,10 +113,10 @@ export function mountNetPrinter(stage, session) {
         if (r.err) { out(`*** ${r.err}`, 'bad'); badge('dns', false); } else if (r.viaDns) { out(`Name: ${HOST}\nAddress: ${r.ip}`, 'ok'); badge('dns', true); } else out(`${s.port} is already an IP address — no lookup needed.`);
       }
       else if (a === 'print') {
-        $('badges').replaceChildren(); out('Printing test page…');
+        clearMarks(); out('Printing test page…');
         const r = await lookup(s.port, false);
         if (r.err) { failed++; badge('dns', false); say(`Windows: cannot reach the printer. ${r.err}.`, 'bad'); return; }
-        const t = reach(r.ip); await travel(['pc', 'switch', t.node === 'laptop' ? 'laptop' : 'printer']);
+        const t = reach(r.ip); const hop = ['pc', 'switch', t.node === 'laptop' ? 'laptop' : 'printer']; trail($('fx'), hop.map((n) => POS[n]), t.ok, (hop.length - 1) * 380); await travel(hop);
         badge(t.node, t.ok);
         if (!t.ok) { failed++; say(`Print job failed. ${t.msg}`, 'bad'); return; }
         // working. Check workaround penalties
@@ -135,7 +136,7 @@ export function mountNetPrinter(stage, session) {
   paint(); out('C:\\> Tip: ping and nslookup show where the path breaks.');
   say('Ticket received. Start with a test page, then ping and nslookup.');
   return {
-    restart() { s = initial(sc); failed = 0; penalty = 0; done = false; busy = false; $('badges').replaceChildren(); log.replaceChildren(); term.replaceChildren(); paint(); say('Scenario reset.'); },
+    restart() { s = initial(sc); failed = 0; penalty = 0; done = false; busy = false; clearMarks(); log.replaceChildren(); term.replaceChildren(); paint(); say('Scenario reset.'); },
     destroy() { stage.removeEventListener('click', click); },
   };
 }

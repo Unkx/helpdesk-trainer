@@ -61,10 +61,12 @@ export function mountWifi(stage, session) {
 
   const signal = () => (s.airplane || !s.wifiOn || !s.connected ? 0 : s.far ? 1 : 4);
 
+  let lastSig = -1;
   function render() {
     const lap = $('laptop');
     lap.style.transform = `translate(${s.far ? 130 : 270}px, 250px)`;
     const sig = signal();
+    if (sig !== lastSig) { lastSig = sig; const wv = $('waves'); wv.classList.remove('go'); void wv.getBoundingClientRect(); if (sig > 0) wv.classList.add('go'); }
     for (let i = 1; i <= 4; i++) $('b' + i).setAttribute('fill', i <= sig ? '#5be28a' : '#3b475a');
     $('waves').style.opacity = s.airplane ? 0.15 : 1;
     $('lapState').textContent = s.airplane ? '✈ airplane' : !s.wifiOn ? 'Wi-Fi off' : s.connected ? s.connected : 'not connected';

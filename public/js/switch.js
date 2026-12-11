@@ -1,5 +1,5 @@
 import { h, svg } from './dom.js';
-import { sleep, moveAlong } from './anim.js';
+import { sleep, moveAlong, trail, ring } from './anim.js';
 
 const PX = (i) => 100 + (i - 1) * 80; // port x
 const MAC = (n) => `00:1a:2b:00:00:0${n}`;
@@ -34,7 +34,7 @@ export function mountSwitch(stage, session) {
   const hide = sc === 'mac';
 
   const portSvg = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<g class="port" data-port="${n}" tabindex="0" role="button" aria-label="Port ${n}"><rect x="${PX(n) - 28}" y="96" width="56" height="60" rx="6" fill="#0b1220" stroke="#5b6b82" stroke-width="2" class="pbox"/><circle id="l${n}" cx="${PX(n) + 18}" cy="106" r="5" class="led off"/><text x="${PX(n)}" y="140" text-anchor="middle" fill="#c8d2e0" font-size="14" font-weight="700">${n}</text><line x1="${PX(n)}" y1="156" x2="${PX(n)}" y2="244" stroke="#334155" stroke-width="3" id="c${n}"/><text x="${PX(n)}" y="272" text-anchor="middle" font-size="26">${ICON[n]}</text><text id="d${n}" x="${PX(n)}" y="296" text-anchor="middle" fill="#8a97aa" font-size="11"></text></g>`).join('');
-  const scene = svg(`<rect width="760" height="380" fill="#121821" rx="14"/><rect x="50" y="80" width="660" height="90" rx="10" fill="#26303f" stroke="#ffb547" stroke-width="3"/><text x="62" y="70" fill="#8a97aa" font-size="12">Access switch SW-1</text>${portSvg}<g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/></g><text id="cap" x="380" y="350" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': '8-port switch with connected devices' });
+  const scene = svg(`<rect width="760" height="380" fill="#121821" rx="14"/><rect x="50" y="80" width="660" height="90" rx="10" fill="#26303f" stroke="#ffb547" stroke-width="3"/><text x="62" y="70" fill="#8a97aa" font-size="12">Access switch SW-1</text><g id="fx"></g>${portSvg}<g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/></g><text id="cap" x="380" y="350" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>`, { viewBox: '0 0 760 380', class: 'scene', role: 'img', 'aria-label': '8-port switch with connected devices' });
   const $ = (id) => scene.querySelector('#' + id);
 
   const log = h('ol', { class: 'log', 'aria-live': 'polite' });
@@ -106,13 +106,16 @@ export function mountSwitch(stage, session) {
   const render = () => { paint(); loadForm(); };
   f.mode.addEventListener('change', () => { f.vlan.disabled = f.mode.value === 'trunk'; f.allowed.disabled = f.mode.value !== 'trunk'; });
 
+  function clearMarks() { $('badges').replaceChildren(); $('fx').replaceChildren(); $('fx2').replaceChildren(); }
   function badge(n, good) {
+    ring($('fx2'), { x: PX(n), y: 126 }, good);
     $('badges').replaceChildren(...svg(`<g class="badge ${good ? 'good' : 'bad'}" transform="translate(${PX(n) + 26} 90)"><circle r="12"/><text y="5" text-anchor="middle">${good ? '✓' : '✗'}</text></g>`).childNodes);
   }
   async function pathAnim(from, at, ok) {
     const pk = $('packet');
     const pts = [{ x: PX(from), y: 260 }, { x: PX(from), y: 150 }];
     if (at === 8 || ok) pts.push({ x: PX(8), y: 150 }, { x: PX(8), y: 250 });
+    trail($('fx'), pts, ok, (pts.length - 1) * 380);
     pk.setAttribute('opacity', 1); await moveAlong(pk, pts, 380); pk.setAttribute('opacity', 0);
   }
 
@@ -143,7 +146,7 @@ export function mountSwitch(stage, session) {
 
   async function test() {
     if (busy || done) return; busy = true;
-    $('badges').replaceChildren();
+    clearMarks();
     const win = (m) => { say(m, 'ok'); done = true; busy = false; render(); session.finish(wasted * 6 + mistakes * 10 + Math.max(0, failed - 1) * 4, `${wasted} changes on unrelated ports, ${failed} failed tests.`); };
     const lose = (m) => { failed++; say(m, 'bad'); busy = false; };
     if (sc === 'mac') {
@@ -184,7 +187,7 @@ export function mountSwitch(stage, session) {
   out('SW-1 console ready. Click a port, or use the show commands.');
   say('Ticket received. Start with "show interfaces status" and test the failing device.');
   return {
-    restart() { ports = freshPorts(sc); sel = TARGET[sc] === 7 ? 1 : TARGET[sc]; done = false; mistakes = 0; wasted = 0; failed = 0; busy = false; $('badges').replaceChildren(); log.replaceChildren(); term.textContent = ''; render(); say('Scenario reset.'); },
+    restart() { ports = freshPorts(sc); sel = TARGET[sc] === 7 ? 1 : TARGET[sc]; done = false; mistakes = 0; wasted = 0; failed = 0; busy = false; clearMarks(); log.replaceChildren(); term.textContent = ''; render(); say('Scenario reset.'); },
     destroy() { stage.removeEventListener('click', click); stage.removeEventListener('keydown', key); },
   };
 }

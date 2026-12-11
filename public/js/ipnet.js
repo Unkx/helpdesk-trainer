@@ -1,5 +1,5 @@
 import { h, svg } from './dom.js';
-import { sleep, moveAlong } from './anim.js';
+import { sleep, moveAlong, trail, ring } from './anim.js';
 import { NET, ping, effective, goalProblem, validIp, validMask } from './netlogic.js';
 
 const POS = {
@@ -25,11 +25,12 @@ const TARGET_CMD = { gateway: NET.gateway, printer: NET.printer, pc2: NET.pc2, i
 function buildScene() {
   let m = '<rect width="780" height="380" fill="#121821" rx="14"/>';
   for (const [a, b] of LINKS) m += `<line x1="${POS[a].x}" y1="${POS[a].y}" x2="${POS[b].x}" y2="${POS[b].y}" stroke="#334155" stroke-width="4" stroke-dasharray="${b === 'internet' ? '2 8' : '0'}" stroke-linecap="round"/>`;
+  m += '<g id="fx"></g>';
   for (const id of Object.keys(POS)) {
     const p = POS[id];
     m += `<g class="node" id="n-${id}" transform="translate(${p.x} ${p.y})">${ICON[id]}<text y="${id === 'internet' ? 52 : 54}" text-anchor="middle" fill="#c8d2e0" font-size="13">${NAME[id]}</text><text class="sub" id="s-${id}" y="70" text-anchor="middle" fill="#8a97aa" font-size="11" font-family="Consolas,monospace"></text></g>`;
   }
-  m += '<g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/><circle r="14" fill="none" stroke="#ffb547" stroke-width="2" opacity=".5"/></g>';
+  m += '<g id="fx2"></g><g id="badges"></g><g id="packet" opacity="0"><circle r="9" fill="#ffb547"/><circle r="14" fill="none" stroke="#ffb547" stroke-width="2" opacity=".5"/></g>';
   m += '<text id="caption" x="390" y="360" text-anchor="middle" fill="#3dd6c6" font-size="14"></text>';
   return svg(m, { viewBox: '0 0 780 380', class: 'scene', role: 'img', 'aria-label': 'Office network: PC, switch, router, internet, printer and a second PC' });
 }
@@ -79,10 +80,12 @@ export function mountIp(stage, session) {
     $('s-router').textContent = NET.gateway; $('s-printer').textContent = NET.printer; $('s-pc2').textContent = NET.pc2;
     $('s-internet').textContent = '8.8.8.8';
   }
-  function clearBadges() { $('badges').replaceChildren(); for (const n of scene.querySelectorAll('.node')) n.classList.remove('ok', 'bad'); }
+  function clearMarks() { $('badges').replaceChildren(); $('fx2').replaceChildren(); for (const n of scene.querySelectorAll('.node')) n.classList.remove('ok', 'bad'); }
+  function clearBadges() { clearMarks(); $('fx').replaceChildren(); }
   function badge(node, good) {
-    clearBadges();
+    clearMarks();
     const p = POS[node];
+    ring($('fx2'), p, good);
     $('n-' + node).classList.add(good ? 'ok' : 'bad');
     const g = svg(`<g class="badge ${good ? 'good' : 'bad'}" transform="translate(${p.x + 30} ${p.y - 36})"><circle r="12"/><text y="5" text-anchor="middle">${good ? '✓' : '✗'}</text></g>`);
     $('badges').append(...g.childNodes);
@@ -154,6 +157,7 @@ export function mountIp(stage, session) {
     const r = ping(e, target);
     caption('');
     const route = r.hops;
+    if (route.length > 1) trail($('fx'), route.map((n) => POS[n]), r.ok, (route.length - 1) * 420);
     if (route.length > 1) await packet(route, '#ffb547', 420);
     if (r.ok) {
       await packet([...route].reverse(), '#3dd6c6', 300);

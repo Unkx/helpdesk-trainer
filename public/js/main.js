@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import * as api from './api.js';
 import * as store from './store.js';
+import { countUp } from './anim.js';
 import { mountPrinter } from './printer.js';
 import { mountIp } from './ipnet.js';
 import { mountWifi } from './wifi.js';
@@ -68,9 +69,10 @@ function exercisePage(id) {
       store.saveAttempt({ exerciseId: ex.id, score, seconds, hints: hintsUsed, mistakes: Math.round(penalty) });
       api.postCompletion(ex.id, score).catch(() => {});
       const next = exercises[exercises.indexOf(ex) + 1];
+      const scoreNum = h('span', null, '0');
       dialog.replaceChildren(
         h('h2', null, 'Ticket closed ✔'),
-        h('div', { class: 'score' }, String(score), h('small', null, ' / 100')),
+        h('div', { class: 'score' }, scoreNum, h('small', null, ' / 100')),
         h('p', null, `Time ${Math.floor(seconds / 60)}m ${seconds % 60}s · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'} · ${detail}`),
         h('p', { class: 'muted' }, 'Saved to the SQLite database in your browser. See it under "My data".'),
         h('div', { class: 'btnrow' },
@@ -78,6 +80,7 @@ function exercisePage(id) {
           h('button', { class: 'btn', type: 'button', onclick: () => { dialog.close(); location.hash = '#/data'; } }, 'My data'),
           next ? h('a', { class: 'btn primary', href: `#/ex/${next.id}` }, 'Next ticket →') : h('a', { class: 'btn primary', href: '#/' }, 'All tickets')));
       dialog.showModal();
+      countUp(scoreNum, score);
     },
   };
 
@@ -143,6 +146,7 @@ function route() {
   const hash = location.hash.replace(/^#/, '') || '/';
   for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (hash.startsWith('/data') ? '/data' : '/'));
   window.scrollTo(0, 0);
+  app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   const m = /^\/ex\/([\w-]+)$/.exec(hash);
   if (m) return exercisePage(m[1]);
   if (hash === '/data') return dataPage();
