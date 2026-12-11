@@ -1,5 +1,6 @@
 {
   "name": "helpdesk-trainer",
+  "license": "MIT",
   "version": "1.0.0",
   "description": "Interactive helpdesk troubleshooting exercises with animations. SQLite on the server, SQLite (sql.js) in each visitor's browser.",
   "type": "module",

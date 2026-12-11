@@ -4,6 +4,12 @@ Hands-on, animated exercises for learning first-line IT support. Pick a ticket, 
 
 43 tickets across printers, networking, Wi-Fi, accounts, Active Directory, switches, workstations, e-mail and security. Dark and light themes. Works on desktop and phone.
 
+![Ticket list](docs/home.png)
+
+| Dark | Light |
+|---|---|
+| ![Switch ticket in the dark theme](docs/ticket-dark.png) | ![Network ticket in the light theme](docs/ticket-light.png) |
+
 ## Tickets
 
 | Area | Tickets | Skill practised |
@@ -64,3 +70,7 @@ Add an entry to `src/seed.js` or `src/seed-it.js`: `id`, `category`, `difficulty
 ## Accessibility
 
 Reduced motion is respected: packets and paths appear without travelling, and results stay visible through colour, icons and text. The theme follows the system setting until the visitor chooses one.
+
+## Licence
+
+[MIT](LICENSE)
