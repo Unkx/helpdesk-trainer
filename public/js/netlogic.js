@@ -87,15 +87,20 @@ export function ping(cfg, target) {
   return { ok: true, hops: ['pc', 'switch', 'router', 'internet'], failNode: null, reason: 'Reply from 142.250.74.46 (google.com)' };
 }
 
-/** Does the applied config satisfy the ticket's requirements? Returns null or an explanation. */
+/** Does the applied config satisfy the ticket's requirements? Returns null or an explanation naming the wrong fields. */
 export function goalProblem(cfg, goal, goalText) {
-  const wrong = () => goalText || 'The settings do not match what the ticket asks for.';
-  if ('dhcp' in goal && !!cfg.dhcp !== goal.dhcp) return wrong();
-  for (const k of ['ip', 'mask', 'gateway']) if (goal[k] && cfg[k] !== goal[k]) return wrong();
+  const d = [];
+  if ('dhcp' in goal && !!cfg.dhcp !== goal.dhcp)
+    d.push(goal.dhcp ? 'automatic (DHCP) addressing should be ON' : 'automatic (DHCP) addressing should be OFF — the ticket wants manual settings');
+  const label = { ip: 'IP address', mask: 'Subnet mask', gateway: 'Default gateway' };
+  for (const k of ['ip', 'mask', 'gateway'])
+    if (goal[k] && cfg[k] !== goal[k]) d.push(`${label[k]} is ${cfg[k] || 'empty'}, the ticket wants ${goal[k]}`);
   if (goal.ipRange) {
     const last = lastOctet(cfg.ip);
-    if (!sameSubnet(cfg.ip, NET.network, NET.mask) || last < goal.ipRange[0] || last > goal.ipRange[1]) return wrong();
+    if (!sameSubnet(cfg.ip, NET.network, NET.mask) || last < goal.ipRange[0] || last > goal.ipRange[1])
+      d.push(`IP address ${cfg.ip || 'empty'} is outside the allowed range .${goal.ipRange[0]} – .${goal.ipRange[1]}`);
   }
-  if (goal.dnsValid && !NET.dnsOk.includes(cfg.dns)) return wrong();
-  return null;
+  if (goal.dnsValid && !NET.dnsOk.includes(cfg.dns)) d.push(`DNS server ${cfg.dns || 'empty'} is not a reachable resolver`);
+  if (!d.length) return null;
+  return `${goalText || 'The settings do not match the ticket.'} Fix: ${d.join('; ')}.`;
 }
