@@ -16,7 +16,7 @@
   --bg: #f2f0eb; --panel: #ffffff; --panel2: #ebe8e1; --line: #cfcac0; --edge: #1a1c22; --edge2: #1a1c2299;
   --ink: #15171c; --ink2: #3b3f4a; --mute: #5d6270; --deep: #fbfaf7; --hover: #00000012; --note: #fff3d6;
   --red: #c4141f; --green: #17803a; --teal: #17803a; --blue: #1e4fd6; --amber: #b36b00;
-  --meter-fill: linear-gradient(90deg, #7fd99a, #9be6b2); --text-shadow: none; --shadow: #1a1c2222;
+  --meter-fill: linear-gradient(90deg, #1c8f3d, var(--teal)); --text-shadow: none; --shadow: transparent;
   --scene: #e9e6df; --dev: #ffffff; --dev2: #f4f2ed; --dev3: #e2dfd7; --devline: #5d6270; --idle: #bdb8ac; --link: #8a93a6; --txt: #15171c; --txt2: #5d6270;
 }
 /* scene SVGs carry literal colours; map them onto theme tokens */
